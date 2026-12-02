@@ -208,6 +208,9 @@ def main():
             items = {**known, **fresh}
     else:
         items = {**known, **fresh}
+    for i, x in items.items():  # rasmdan aniqlangan turni saqlab qolamiz
+        if "t" not in x and i in known and "t" in known[i]:
+            x["t"] = known[i]["t"]
     lst = sorted(items.values(), key=lambda x: -x["id"])
     data = {"channel": CHANNEL, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": lst}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
