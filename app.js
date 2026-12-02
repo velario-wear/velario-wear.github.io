@@ -88,7 +88,7 @@ $('#grid').addEventListener('keydown', e => { if (e.key === 'Enter') { const c =
 
 // ---- o'lchamlar ----
 const SHOE = ['36','37','38','39','40','41','42','43','44','45','46'];
-const CLOTH = ['XS','S','M','L','XL','XXL','3XL'];
+const CLOTH = ['S','M','L','XL','XXL'];
 const isCloth = x => /kurtka|jaket|jiletka|triko|futbolka|shim|puxovik|kofta|hudi|худи|куртк|трико|футбол|штан|кепк|kepka|panama|finka|финк/i.test(x.n || '');
 function sizeRow(arr){ return `<div class="sizes">${arr.map(z => `<button data-sz="${z}" aria-pressed="false">${z}</button>`).join('')}</div>` }
 const ACC = ['Universal'];
@@ -97,7 +97,7 @@ function sizeBlock(x){
   const other = `<button class="szother" data-szother>Boshqa o‘lcham yozish</button><input class="sizein" id="sizeIn" placeholder="Masalan: 2XL yoki 47" autocomplete="off" maxlength="20" hidden>`;
   if (t === 'shoe') return `<div id="sz">${sizeRow(SHOE)}${other}</div>`;
   if (t === 'cloth') return `<div id="sz">${sizeRow(CLOTH)}${other}</div>`;
-  if (t === 'acc') return `<div id="sz">${sizeRow(ACC.concat(CLOTH.slice(1,5)))}${other}</div>`;
+  if (t === 'acc') return `<div id="sz">${sizeRow(ACC.concat(CLOTH.slice(0,4)))}${other}</div>`;
   const cloth = t !== 'mix' && isCloth(x);
   return `<div id="sz"><div class="sztabs" role="tablist"><button data-sztab="shoe" aria-selected="${!cloth}">Oyoq kiyim</button><button data-sztab="cloth" aria-selected="${cloth}">Kiyim</button></div>
    <div data-szpane="shoe"${cloth ? ' hidden' : ''}>${sizeRow(SHOE)}</div><div data-szpane="cloth"${cloth ? '' : ' hidden'}>${sizeRow(CLOTH)}</div>${other}</div>`;
