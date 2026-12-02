@@ -31,21 +31,15 @@ ALIASES = {
     "underarmour": "Under Armour", "under armor": "Under Armour", "ua": "Under Armour",
     "nb": "New Balance", "newbalance": "New Balance", "tnf": "The North Face", "north face": "The North Face",
     "adiddas": "Adidas", "addidas": "Adidas", "naik": "Nike", "skecher": "Skechers", "sketchers": "Skechers",
-    "skechers": "Skechers", "puma": "Puma", "mlb": "MLB", "ugg": "UGG", "uggi": "UGG",
-    "le coq": "Le Coq Sportif", "lecoq": "Le Coq Sportif", "лининг": "Li-Ning", "скечерс": "Skechers",
-    "найк": "Nike", "адидас": "Adidas", "пума": "Puma", "анта": "Anta",
+    "skechers": "Skechers", "puma": "Puma", "mlb": "MLB", "ugg": "UGG",
 }
-# brend emas, mahsulot turi yoki e'lon so'zlari
-NOT_BRAND = set("""krossovka kurtka shim kepka futbolka triko jaket jiletka puxovik sumka nalichida nalichda nalichdiyam bor
-yangi aksiya skidka sale kolleksiya zakaz кроссовка кроссовки куртка кепка футболка трико наличида наличие бор
-есть новинка скидка акция финка шапка""".split())
 CANON = {b.lower(): b for b in BRAND_LIST}
 CANON.update(ALIASES)
 
 EMOJI = re.compile("[\U0001F000-\U0001FFFF☀-➿️‍]+")
 PRICE = re.compile(r"(\d{1,4}(?:[.,]\d{1,2})?)\s*\$|\$\s*(\d{1,4}(?:[.,]\d{1,2})?)")
-JUNK = re.compile(r"((kargo|cargo)(\s*ichida)?|\(?orginal\)?|\(?original\)?|\(?оригинал\)?)", re.I)
-CONTACT = re.compile(r"(тел|tel[:.]|админ|admin|@velario|\+?998|\d{2}\s?\d{3}-\d{2}-\d{2}|время доставки|предоплата|доставка|t\.me/|https?://|yetkazib|oldindan)", re.I)
+JUNK = re.compile(r"((kargo|cargo)(\s*ichida)?|\(?orginal\)?|\(?original\)?)", re.I)
+CONTACT = re.compile(r"(тел|tel[:.]|админ|admin|@velario|\+?998|\d{2}\s?\d{3}-\d{2}-\d{2})", re.I)
 
 
 def get(url, tries=4):
@@ -101,7 +95,7 @@ def parse_page(src):
 
 
 def find_brand(txt):
-    head = re.sub(r"\s*-\s*(?=[A-Za-z])", "-", EMOJI.sub(" ", txt))
+    head = EMOJI.sub(" ", txt)
     # birinchi narxgacha bo'lgan qism — odatda brend nomi
     cut = re.split(r"\d|\$|\(|\n|👇", head, maxsplit=1)[0]
     cut = re.sub(r"[^\w\s\-&'.]", " ", cut).strip(" -.")
@@ -115,8 +109,7 @@ def find_brand(txt):
         if len(key) >= 3 and re.search(r"(?<![\w])" + re.escape(key) + r"(?![\w])", full):
             return CANON[key]
     # notanish, lekin qisqa brend nomi — o'zini olamiz (masalan yangi brend)
-    if cut and 2 <= len(cut) <= 24 and len(cut.split()) <= 3 and not cut.isdigit() \
-            and not any(w.lower() in NOT_BRAND for w in cut.split()):
+    if cut and 2 <= len(cut) <= 24 and len(cut.split()) <= 3 and not cut.isdigit():
         return " ".join(w if w.isupper() and len(w) <= 4 else w[:1].upper() + w[1:] for w in cut.split())
     return "Boshqa"
 
@@ -147,12 +140,7 @@ def to_product(p):
     brand = find_brand(txt)
     note = "\n".join(lines)
     # birinchi qatordagi "Brend 58$" qismini tavsifdan olib tashlaymiz
-    if brand != "Boshqa" and note:
-        first, _, rest = note.partition("\n")
-        pre = re.split(r"\d|\$|\(", first, maxsplit=1)[0]
-        if pre.strip() and find_brand(pre) == brand:
-            first = first[len(pre):]
-        note = (first + "\n" + rest).strip()
+    note = re.sub(r"^\s*" + re.escape(brand) + r"\s*", "", note, flags=re.I) if brand != "Boshqa" else note
     note = re.sub(r"^\s*\d{1,4}\s*\$\s*", "", note).strip()
     note = "\n".join(l for l in note.split("\n") if re.search(r"[A-Za-zА-Яа-я0-9]", l)).strip()
     price = min(prices) if prices else None
