@@ -82,10 +82,12 @@ $('#grid').addEventListener('keydown', e => { if (e.key === 'Enter') { const c =
 const SHOE = ['36','37','38','39','40','41','42','43','44','45','46'];
 const CLOTH = ['XS','S','M','L','XL','XXL','3XL'];
 const isCloth = x => /kurtka|jaket|jiletka|triko|futbolka|shim|puxovik|kofta|hudi|худи|куртк|трико|футбол|штан|кепк|kepka|panama|finka|финк/i.test(x.n || '');
-function sizeRow(title, arr){ return `<div class="sztitle">${title}</div><div class="sizes">${arr.map(z => `<button data-sz="${z}" aria-pressed="false">${z}</button>`).join('')}</div>` }
+function sizeRow(arr){ return `<div class="sizes">${arr.map(z => `<button data-sz="${z}" aria-pressed="false">${z}</button>`).join('')}</div>` }
 function sizeBlock(x){
-  const a = sizeRow('Oyoq kiyim', SHOE), b = sizeRow('Kiyim', CLOTH);
-  return `<div id="sz">${isCloth(x) ? b + a : a + b}<button class="szother" data-szother>Boshqa o‘lcham yozish</button><input class="sizein" id="sizeIn" placeholder="Masalan: 2XL yoki 47" autocomplete="off" maxlength="20" hidden></div>`;
+  const cloth = isCloth(x);
+  return `<div id="sz"><div class="sztabs" role="tablist"><button data-sztab="shoe" aria-selected="${!cloth}">Oyoq kiyim</button><button data-sztab="cloth" aria-selected="${cloth}">Kiyim</button></div>
+   <div data-szpane="shoe"${cloth ? ' hidden' : ''}>${sizeRow(SHOE)}</div><div data-szpane="cloth"${cloth ? '' : ' hidden'}>${sizeRow(CLOTH)}</div>
+   <button class="szother" data-szother>Boshqa o‘lcham yozish</button><input class="sizein" id="sizeIn" placeholder="Masalan: 2XL yoki 47" autocomplete="off" maxlength="20" hidden></div>`;
 }
 let selSize = '';
 
@@ -119,6 +121,7 @@ $('#modal').addEventListener('click', e => {
     const pk = $('#pick'); if (pk) pk.innerHTML = `Kerakli rang qaysi rasmda bo‘lsa, o‘sha rasmni bosing. Tanlangan: <b>${selImg+1}-rasm</b>`;
   }
   if (t.dataset.sz) { selSize = t.dataset.sz; document.querySelectorAll('#sz [data-sz]').forEach(b => b.setAttribute('aria-pressed', b === t)); const si = $('#sizeIn'); si.hidden = true; si.value = ''; $('#warn').textContent = '' }
+  if (t.dataset.sztab) { document.querySelectorAll('[data-sztab]').forEach(b => b.setAttribute('aria-selected', b === t)); document.querySelectorAll('[data-szpane]').forEach(p => p.hidden = p.dataset.szpane !== t.dataset.sztab) }
   if (t.dataset.szother !== undefined) { const si = $('#sizeIn'); si.hidden = false; si.focus(); selSize = ''; document.querySelectorAll('#sz [data-sz]').forEach(b => b.setAttribute('aria-pressed', 'false')) }
   if (t.dataset.q) { selQty = Math.max(1, Math.min(9, selQty + (+t.dataset.q))); $('#mq').textContent = selQty }
   if (t.id === 'toCart') {
