@@ -1,0 +1,63 @@
+name: Telegramdan yangilash
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # har soatda
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Butun kanalni qayta o'qish (1 = ha)"
+        default: "0"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kutubxona
+        run: pip install beautifulsoup4
+
+      - name: Telegram kanaldan mahsulotlarni yig'ish
+        env:
+          FULL: ${{ github.event.inputs.full || (github.event_name == 'push' && '1') || '0' }}
+        run: python scrape.py
+
+      - name: O'zgarishni saqlash
+        run: |
+          git config user.name "velario-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/products.json
+          if git diff --cached --quiet; then
+            echo "Yangi narsa yo'q"
+          else
+            git commit -m "Katalog yangilandi: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
