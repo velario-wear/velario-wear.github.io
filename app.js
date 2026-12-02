@@ -7,7 +7,7 @@ const PAGE = 24;                              // bir martada ko'rsatiladigan mah
 const ADMIN = 'https://t.me/' + ADMIN_USER;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let P = [], brand = 'Barchasi', q = '', sort = 'new', shown = PAGE, cart = [];
+let P = [], kind = 'all', brand = 'Barchasi', q = '', sort = 'new', shown = PAGE, cart = [];
 try { cart = JSON.parse(localStorage.getItem('vw_cart2') || '[]') } catch (e) {}
 const save = () => { try { localStorage.setItem('vw_cart2', JSON.stringify(cart)) } catch (e) {} };
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -28,7 +28,7 @@ async function load(){
       $('#upd').textContent = 'Telegram kanal bilan avtomatik yangilanadi · oxirgi: ' + t.toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     }
   }catch(e){ $('#grid').innerHTML = '<div class="empty">Mahsulotlarni yuklab bo‘lmadi. Sahifani yangilang.</div>'; return }
-  hero(); chips(); grid(); renderCart(); fromHash();
+  hero(); kinds(); chips(); grid(); renderCart(); fromHash();
 }
 
 function brands(){
@@ -46,13 +46,21 @@ function hero(){
 
 // ---- katalog ----
 function list(){
-  let L = P.filter(x => brand === 'Barchasi' || x.b === brand);
+  let L = P.filter(x => (brand === 'Barchasi' || x.b === brand) && (kind === 'all' || x.t === kind || (x.t === 'mix' && kind !== 'acc')));
   if (q) { const s = q.toLowerCase().replace(/^#/, ''); L = L.filter(x => (x.b + ' ' + x.n + ' ' + x.id).toLowerCase().includes(s)) }
   const pv = x => x.p == null ? Infinity : x.p;
   if (sort === 'asc') L = [...L].sort((a,b) => pv(a) - pv(b));
   if (sort === 'desc') L = [...L].sort((a,b) => (b.p ?? -1) - (a.p ?? -1));
   return L;
 }
+const KINDS = [['all','Hammasi'],['shoe','Oyoq kiyim'],['cloth','Kiyim'],['acc','Aksessuar']];
+function kinds(){
+  const has = P.some(x => x.t);
+  $('#kinds').hidden = !has;
+  if (!has) return;
+  $('#kinds').innerHTML = KINDS.map(([k,l]) => { const n = k === 'all' ? P.length : P.filter(x => x.t === k || (x.t === 'mix' && k !== 'acc')).length; return n ? `<button data-k="${k}" aria-selected="${k===kind}">${l}</button>` : '' }).join('');
+}
+$('#kinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; kind = b.dataset.k; shown = PAGE; kinds(); grid() });
 function chips(){
   $('#chips').innerHTML = [['Barchasi', P.length], ...brands()].map(([b,n]) =>
     `<button class="chip${b==='Barchasi'?'':' brandchip'}" aria-pressed="${b===brand}" data-c="${esc(b)}">${esc(b)}<small>${n}</small></button>`).join('');
@@ -83,11 +91,16 @@ const SHOE = ['36','37','38','39','40','41','42','43','44','45','46'];
 const CLOTH = ['XS','S','M','L','XL','XXL','3XL'];
 const isCloth = x => /kurtka|jaket|jiletka|triko|futbolka|shim|puxovik|kofta|hudi|худи|куртк|трико|футбол|штан|кепк|kepka|panama|finka|финк/i.test(x.n || '');
 function sizeRow(arr){ return `<div class="sizes">${arr.map(z => `<button data-sz="${z}" aria-pressed="false">${z}</button>`).join('')}</div>` }
+const ACC = ['Universal'];
 function sizeBlock(x){
-  const cloth = isCloth(x);
+  const t = x.t || (isCloth(x) ? 'cloth' : '');
+  const other = `<button class="szother" data-szother>Boshqa o‘lcham yozish</button><input class="sizein" id="sizeIn" placeholder="Masalan: 2XL yoki 47" autocomplete="off" maxlength="20" hidden>`;
+  if (t === 'shoe') return `<div id="sz">${sizeRow(SHOE)}${other}</div>`;
+  if (t === 'cloth') return `<div id="sz">${sizeRow(CLOTH)}${other}</div>`;
+  if (t === 'acc') return `<div id="sz">${sizeRow(ACC.concat(CLOTH.slice(1,5)))}${other}</div>`;
+  const cloth = t !== 'mix' && isCloth(x);
   return `<div id="sz"><div class="sztabs" role="tablist"><button data-sztab="shoe" aria-selected="${!cloth}">Oyoq kiyim</button><button data-sztab="cloth" aria-selected="${cloth}">Kiyim</button></div>
-   <div data-szpane="shoe"${cloth ? ' hidden' : ''}>${sizeRow(SHOE)}</div><div data-szpane="cloth"${cloth ? '' : ' hidden'}>${sizeRow(CLOTH)}</div>
-   <button class="szother" data-szother>Boshqa o‘lcham yozish</button><input class="sizein" id="sizeIn" placeholder="Masalan: 2XL yoki 47" autocomplete="off" maxlength="20" hidden></div>`;
+   <div data-szpane="shoe"${cloth ? ' hidden' : ''}>${sizeRow(SHOE)}</div><div data-szpane="cloth"${cloth ? '' : ' hidden'}>${sizeRow(CLOTH)}</div>${other}</div>`;
 }
 let selSize = '';
 
