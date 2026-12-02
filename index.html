@@ -214,6 +214,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sztabs{display:inline-flex;background:var(--paper);border-radius:999px;padding:4px;margin-bottom:10px}
 .sztabs button{border:0;background:none;padding:8px 16px;border-radius:999px;font:600 14px Inter,sans-serif;color:var(--soft);cursor:pointer}
 .sztabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.kinds{background:#fff;border:1.5px solid var(--line);margin-bottom:14px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.kinds button{white-space:nowrap}
 .szother{margin-top:10px;background:none;border:0;padding:0;color:var(--soft);text-decoration:underline;font-size:14px;cursor:pointer}
 #sz .sizein{margin-top:8px}
 
@@ -263,6 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Qidirish: brend yoki kod…" aria-label="Qidirish"></label>
       <select class="sort" id="sort" aria-label="Saralash"><option value="new">Avval yangilari</option><option value="asc">Arzonidan</option><option value="desc">Qimmatidan</option></select>
     </div>
+    <div class="sztabs kinds" id="kinds" role="tablist" hidden></div>
     <div class="chips" id="chips" role="group" aria-label="Brendlar"></div>
     <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <div class="more" id="moreWrap" style="display:none"><button class="btn dark" id="moreBtn">Yana ko‘rsatish</button></div>
@@ -317,6 +320,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </aside>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
