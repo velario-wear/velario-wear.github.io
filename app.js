@@ -78,10 +78,21 @@ $('#moreBtn').addEventListener('click', () => { shown += PAGE; grid() });
 $('#grid').addEventListener('click', e => { const c = e.target.closest('[data-id]'); if (c) openP(+c.dataset.id) });
 $('#grid').addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('[data-id]'); if (c) openP(+c.dataset.id) } });
 
+// ---- o'lchamlar ----
+const SHOE = ['36','37','38','39','40','41','42','43','44','45','46'];
+const CLOTH = ['XS','S','M','L','XL','XXL','3XL'];
+const isCloth = x => /kurtka|jaket|jiletka|triko|futbolka|shim|puxovik|kofta|hudi|худи|куртк|трико|футбол|штан|кепк|kepka|panama|finka|финк/i.test(x.n || '');
+function sizeRow(title, arr){ return `<div class="sztitle">${title}</div><div class="sizes">${arr.map(z => `<button data-sz="${z}" aria-pressed="false">${z}</button>`).join('')}</div>` }
+function sizeBlock(x){
+  const a = sizeRow('Oyoq kiyim', SHOE), b = sizeRow('Kiyim', CLOTH);
+  return `<div id="sz">${isCloth(x) ? b + a : a + b}<button class="szother" data-szother>Boshqa o‘lcham yozish</button><input class="sizein" id="sizeIn" placeholder="Masalan: 2XL yoki 47" autocomplete="off" maxlength="20" hidden></div>`;
+}
+let selSize = '';
+
 // ---- mahsulot oynasi ----
 let cur = null, selImg = 0, selQty = 1;
 function openP(id){
-  cur = byId(id); if (!cur) return; selImg = 0; selQty = 1;
+  cur = byId(id); if (!cur) return; selImg = 0; selQty = 1; selSize = '';
   const many = cur.img.length > 1;
   $('#modal').innerHTML = `<button class="x" data-close aria-label="Yopish">×</button>
   <div class="gal"><div class="main"><img id="mImg" src="${esc(cur.img[0])}" alt="${esc(cur.b)}" referrerpolicy="no-referrer"></div>
@@ -90,7 +101,7 @@ function openP(id){
   <div class="det"><span class="brand">${esc(cur.b)} · kod #${cur.id}</span><h3 id="mTitle">${esc(cur.b)}</h3><span class="price"${cur.p == null ? ' style="font-size:22px"' : ''}>${esc(priceTxt(cur))}</span>
    ${cur.n ? `<p class="n">${esc(cur.n)}</p>` : ''}<p>Original · kargo orqali yetkaziladi</p>
    ${many ? `<div><div class="lbl">Rang / model</div><p class="pick" id="pick">Kerakli rang qaysi rasmda bo‘lsa, o‘sha rasmni bosing. Tanlangan: <b>1-rasm</b></p></div>` : ''}
-   <div><label class="lbl" for="sizeIn">O‘lcham</label><input class="sizein" id="sizeIn" placeholder="Masalan: 42 yoki L" autocomplete="off" maxlength="20"><div class="hint" style="margin-top:6px">Mavjudligini admin tasdiqlaydi</div></div>
+   <div><div class="lbl">O‘lcham</div>${sizeBlock(cur)}<div class="hint" style="margin-top:6px">Mavjudligini admin tasdiqlaydi</div></div>
    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button data-q="-1" aria-label="Kamaytirish">−</button><span id="mq">1</span><button data-q="1" aria-label="Ko‘paytirish">+</button></div>
    <button class="btn dark" id="toCart" style="flex:1">Savatchaga qo‘shish</button></div>
    <div class="warn" id="warn"></div>
@@ -107,10 +118,12 @@ $('#modal').addEventListener('click', e => {
     t.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b === t));
     const pk = $('#pick'); if (pk) pk.innerHTML = `Kerakli rang qaysi rasmda bo‘lsa, o‘sha rasmni bosing. Tanlangan: <b>${selImg+1}-rasm</b>`;
   }
+  if (t.dataset.sz) { selSize = t.dataset.sz; document.querySelectorAll('#sz [data-sz]').forEach(b => b.setAttribute('aria-pressed', b === t)); const si = $('#sizeIn'); si.hidden = true; si.value = ''; $('#warn').textContent = '' }
+  if (t.dataset.szother !== undefined) { const si = $('#sizeIn'); si.hidden = false; si.focus(); selSize = ''; document.querySelectorAll('#sz [data-sz]').forEach(b => b.setAttribute('aria-pressed', 'false')) }
   if (t.dataset.q) { selQty = Math.max(1, Math.min(9, selQty + (+t.dataset.q))); $('#mq').textContent = selQty }
   if (t.id === 'toCart') {
-    const s = $('#sizeIn').value.trim();
-    if (!s) { $('#warn').textContent = 'O‘lchamni yozing'; $('#sizeIn').focus(); return }
+    const s = selSize || $('#sizeIn').value.trim();
+    if (!s) { $('#warn').textContent = 'O‘lchamni tanlang'; return }
     const ex = cart.find(c => c.id === cur.id && c.s === s && c.i === selImg);
     ex ? ex.q += selQty : cart.push({ id: cur.id, s, i: selImg, q: selQty });
     save(); renderCart(); closeAll(); toast('Savatchaga qo‘shildi ✓');
