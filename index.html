@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velario Wear — Original krossovka va kiyimlar</title>
+<meta name="description" content="Velario Wear — original brend krossovka va kiyimlar. Katalog Telegram kanal bilan avtomatik yangilanadi. O‘zbekiston bo‘ylab yetkazib berish.">
+<meta name="theme-color" content="#14231B">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ishonchli premium butik, sport ruhida
+   IDEA: butik vitrinasi — to'q yashil devor, oq yoritilgan peshtaxta
+   PICTURE: hero'da uchta haqiqiy mahsulot fotosi qatlamlangan kollaj
+   COLOUR: brend to'q yashili #14231B, fil suyagi #F4F2EC, oq kartalar, to'q sariq aksent #FF6A2A
+   TYPE: Archivo (sarlavha) + Inter (matn); LAYOUT: hero → brendlar lentasi → katalog (qidiruv, filtr, saralash) → buyurtma → aloqa; savatcha paneli */
+:root{--brand:#14231B;--brand2:#1C3126;--paper:#F4F2EC;--card:#FFFFFF;--ink:#121513;--soft:#5D605B;--line:#E3E0D8;--acc:#FF6A2A;--tg:#2AABEE;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;margin:0;line-height:1.02;text-wrap:balance}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.tg{background:var(--tg);color:#fff}
+.acc{background:var(--acc);color:#fff}
+.dark{background:var(--ink);color:#fff}
+.ghost{border:1.5px solid rgba(244,242,236,.35);color:var(--paper);background:transparent}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(20,35,27,.94);backdrop-filter:blur(12px);color:var(--paper)}
+.nav{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo .m{width:38px;height:38px;border-radius:50%;background:#0E1A14;border:1px solid #2D4436;display:grid;place-items:center;font:800 11px Archivo,sans-serif;letter-spacing:.5px}
+.logo b{font:900 20px/1 Archivo,sans-serif;letter-spacing:1px}
+.navl{display:flex;gap:22px}
+.navl a{text-decoration:none;font-size:15px;color:#BFC7C0}
+.navl a:hover{color:#fff}
+.cartbtn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid #2D4436;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.cartbtn svg{width:21px;height:21px}
+.cnt{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:700 12px/20px Inter,sans-serif;text-align:center;padding:0 5px;display:none}
+.cnt.on{display:block}
+
+/* hero */
+.hero{background:var(--brand);color:var(--paper);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:160%;background:radial-gradient(closest-side,rgba(255,106,42,.18),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(40px,6vw,84px);position:relative}
+.tag{display:inline-flex;gap:8px;align-items:center;font:600 13px Inter,sans-serif;color:#FFB38F;border:1px solid rgba(255,106,42,.45);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(40px,6.2vw,76px);font-weight:900;text-transform:uppercase;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:#C7CEC8;font-size:clamp(16px,1.6vw,19px);max-width:46ch;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+.stats div{font-size:13px;color:#A9B3AB}
+.stats b{display:block;font:800 26px/1.1 Archivo,sans-serif;color:#fff}
+.collage{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:center}
+.collage .ph{position:absolute;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.collage .ph img{width:100%;height:100%;object-fit:cover}
+.collage .a{left:0;top:6%;width:58%;aspect-ratio:1;transform:rotate(-4deg);animation:fl 7s ease-in-out infinite}
+.collage .b{right:0;top:0;width:46%;aspect-ratio:1;transform:rotate(5deg);animation:fl 8s ease-in-out infinite reverse}
+.collage .c{right:8%;bottom:0;width:56%;aspect-ratio:1;transform:rotate(-1deg);animation:fl 9s ease-in-out infinite}
+.collage .price{position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;font:800 15px Archivo,sans-serif;padding:6px 12px;border-radius:999px}
+@keyframes fl{50%{translate:0 -10px}}
+
+/* brands strip */
+.strip{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:800 20px Archivo,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.strip div{display:inline-block;animation:mq 28s linear infinite}
+.strip span{margin:0 26px}.strip span.o{color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-bottom:1px solid var(--line)}
+.perks div{padding:18px max(2vw,14px);border-right:1px solid var(--line);font-size:14px;color:var(--soft)}
+.perks div:last-child{border-right:0}
+.perks b{display:block;color:var(--ink);font-size:15px}
+
+/* catalog */
+section.band{padding:clamp(48px,7vw,96px) 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}
+h2{font-size:clamp(34px,4.8vw,58px);font-weight:900;text-transform:uppercase}
+.head p{margin:0;color:var(--soft);max-width:44ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 18px 0 46px;font:16px Inter,sans-serif;color:var(--ink)}
+.search input:focus{border-color:var(--ink);outline:none}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:19px;height:19px;color:var(--soft)}
+select.sort{height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font:600 15px Inter,sans-serif;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;font:600 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip small{opacity:.6;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s,box-shadow .2s;cursor:pointer;text-align:left;padding:0}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(18,21,19,.09)}
+.pic{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .5s}
+.pic img.alt{position:absolute;inset:0;opacity:0}
+.card:hover .pic img.alt{opacity:1}
+.badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--ink);color:#fff;font:700 11px Inter,sans-serif;padding:4px 9px;border-radius:999px}
+.badge.hot{background:var(--acc)}
+.dots{position:absolute;right:10px;top:10px;z-index:2;background:rgba(255,255,255,.9);font:600 11px Inter,sans-serif;padding:3px 8px;border-radius:999px;color:var(--soft)}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.brand{font:700 11px Inter,sans-serif;color:var(--acc);letter-spacing:.5px;text-transform:uppercase}
+.info h3{font:700 17px/1.25 Inter,sans-serif}
+.colors{font-size:13px;color:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.price{font:900 24px/1 Archivo,sans-serif;white-space:nowrap}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.add svg{width:18px;height:18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:48px 0}
+.note{color:var(--soft);font-size:13px;margin-top:18px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* how / contact */
+.how{background:var(--brand);color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{border:1px solid #2C4237;border-radius:20px;padding:24px;background:var(--brand2)}
+.step .k{font:900 38px/1 Archivo,sans-serif;color:var(--acc)}
+.step h3{font:700 20px Inter,sans-serif;margin:12px 0 6px}
+.step p{margin:0;color:#B9C2BB;font-size:15px}
+.contact .box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.lines{display:grid;gap:12px;font-size:17px}
+.lines span{display:block;color:var(--soft);font-size:13px}
+.lines a{text-decoration:none}
+footer{background:var(--brand);color:#9CA79F;padding:26px 0 calc(26px + var(--safe-b));font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* overlay, modal, drawer */
+.veil{position:fixed;inset:0;background:rgba(10,14,12,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;left:50%;top:50%;z-index:50;width:min(940px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;background:var(--card);border-radius:24px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);opacity:0;pointer-events:none;transform:translate(-50%,-47%);transition:.25s}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.gal{background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
+.gal .main{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff}
+.gal .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:68px;height:68px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:#fff;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.det{padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+.det h3{font:800 28px/1.1 Archivo,sans-serif}
+.det .price{font-size:34px}
+.det p{margin:0;color:var(--soft)}
+.lbl{font:600 13px Inter,sans-serif;color:var(--soft);margin-bottom:6px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:48px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.hint{font-size:13px;color:var(--soft)}
+.warn{color:#C0392B;font-size:13px;min-height:18px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;cursor:pointer;z-index:3}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(430px,100%);background:var(--card);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font:900 24px Archivo,sans-serif;text-transform:uppercase}
+.dh .x{position:static;background:var(--paper)}
+.items{flex:1;overflow:auto;padding:6px 22px}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.it b{display:block;font-size:15px;line-height:1.3}
+.it small{display:block;color:var(--soft)}
+.it .qty{margin-top:6px}.it .qty button{width:34px;height:34px;font-size:17px}
+.df{padding:18px 22px calc(18px + var(--safe-b));border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font:800 20px Archivo,sans-serif}
+.df .btn{width:100%}
+.df .hint{text-align:center}
+.done{display:none;background:#EAF6EE;border:1px solid #BFE3CB;border-radius:14px;padding:12px;font-size:14px}
+.done.on{display:block}
+.done textarea{width:100%;height:120px;margin-top:8px;border-radius:10px;border:1px solid var(--line);padding:10px;font:14px Inter,sans-serif;resize:vertical}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:35;display:none}
+.bar .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.navl{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.collage{max-width:420px}.contact .box{grid-template-columns:minmax(0,1fr)}
+  .modal{grid-template-columns:minmax(0,1fr);top:auto;bottom:0;left:0;width:100%;max-height:92%;border-radius:22px 22px 0 0;transform:translateY(30px)}
+  .modal.on{transform:none}.det{border-left:0;border-top:1px solid var(--line);padding:20px 18px calc(22px + var(--safe-b))}}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .info{padding:10px 12px 12px}.info h3{font-size:14px}.price{font-size:19px}.add{width:36px;height:36px}.colors{font-size:12px}
+  .perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks div:nth-child(2){border-right:0}.perks div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .bar.on{display:block}
+  .hero .ctas .btn{flex:1}
+  .gal .main{max-height:46vh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.more{display:flex;justify-content:center;margin-top:26px}
+.vbadge{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:56px;height:56px;border-radius:50%;background:rgba(18,21,19,.72);display:grid;place-items:center;color:#fff}
+.vbadge svg{width:22px;height:22px;margin-left:3px}
+.sizein{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:16px Inter,sans-serif}
+.sizein:focus{outline:none;border-color:var(--ink)}
+.thumbs{flex-wrap:wrap}
+.pick{font-size:13px;color:var(--soft);margin:2px 0 0}
+.tglink{font-size:14px;color:var(--soft);text-decoration:underline}
+.chip.brandchip{border-color:var(--line);background:#fff}
+.chip.brandchip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.skel{aspect-ratio:1;border-radius:18px;background:linear-gradient(90deg,#ecebe6,#f7f6f2,#ecebe6);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.upd{font-size:13px;color:var(--soft)}
+.info .n{font-size:13px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.det .n{white-space:pre-line}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="m">VW</span><b>VELARIO</b></a>
+    <nav class="navl"><a href="#katalog">Katalog</a><a href="#buyurtma">Buyurtma</a><a href="#aloqa">Aloqa</a></nav>
+    <button class="cartbtn" id="cartBtn" aria-label="Savatcha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Ishonch va sifat · Onlayn magazin</span>
+      <h1>Original <em>krossovka</em> va kiyimlar</h1>
+      <p><span id="heroBrands">Brend</span> va boshqa brendlar. Tanlang, savatchaga qo‘shing va Telegram orqali buyurtma bering.</p>
+      <div class="ctas">
+        <a class="btn acc" href="#katalog">Katalogni ko‘rish</a>
+        <a class="btn ghost" href="https://t.me/velario_wear">Telegram kanal</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="ph a" id="ha"></div><div class="ph b" id="hb"></div><div class="ph c" id="hc"></div>
+    </div>
+  </div>
+</section>
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+<div class="perks">
+  <div><b>100% original</b>Brend mahsulotlar</div>
+  <div><b>7–10 kun</b>O‘zbekiston bo‘ylab yetkazish</div>
+  <div><b>Telegram orqali</b>Tez va oson buyurtma</div>
+  <div><b>Kargo</b>Xavfsiz jo‘natish</div>
+</div>
+
+<section class="band" id="katalog">
+  <div class="wrap">
+    <div class="head">
+      <h2>Katalog</h2>
+      <p>Brendni tanlang yoki qidiring. Mahsulotni bossangiz, barcha rasmlari ochiladi.</p>
+    </div>
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Qidirish: brend yoki kod…" aria-label="Qidirish"></label>
+      <select class="sort" id="sort" aria-label="Saralash"><option value="new">Avval yangilari</option><option value="asc">Arzonidan</option><option value="desc">Qimmatidan</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Brendlar"></div>
+    <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="more" id="moreWrap" style="display:none"><button class="btn dark" id="moreBtn">Yana ko‘rsatish</button></div>
+    <p class="note">Rasm va narxlar Velario Wear Telegram kanalidan olinadi. Narxlar dollarda, o‘zgarishi mumkin. O‘lcham va rang mavjudligini admin tasdiqlaydi.</p>
+    <p class="upd" id="upd"></p>
+  </div>
+</section>
+
+<section class="band how" id="buyurtma">
+  <div class="wrap">
+    <div class="head"><h2>Qanday buyurtma beriladi</h2></div>
+    <div class="steps">
+      <div class="step"><div class="k">01</div><h3>Tanlang</h3><p>Mahsulotni oching, kerakli rangdagi rasmni bosing va o‘lchamni yozing.</p></div>
+      <div class="step"><div class="k">02</div><h3>Savatchaga qo‘shing</h3><p>Bir nechta mahsulotni birdaniga buyurtma qilishingiz mumkin.</p></div>
+      <div class="step"><div class="k">03</div><h3>Adminga yuboring</h3><p>“Buyurtma berish”ni bosing — buyurtma matni tayyor bo‘ladi, uni adminga yuborasiz.</p></div>
+      <div class="step"><div class="k">04</div><h3>Qabul qiling</h3><p>O‘zbekiston bo‘ylab 7–10 kun ichida yetkazib beriladi (pullik).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="aloqa">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2>Aloqa</h2>
+        <p style="color:var(--soft);margin:12px 0 22px;max-width:46ch">Savollar va buyurtmalar uchun Telegram yoki telefon orqali bog‘laning.</p>
+        <a class="btn tg" href="https://t.me/Velario_wear_uz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.5 1.4Z"/></svg>Adminga yozish</a>
+      </div>
+      <div class="lines">
+        <div><span>Admin</span><a href="https://t.me/Velario_wear_uz">@Velario_wear_uz</a></div>
+        <div><span>Telefon</span>97 774-46-64 · 93 000-56-44</div>
+        <div><span>Kanal</span><a href="https://t.me/velario_wear">t.me/velario_wear</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Velario Wear</span><span>Namuna sayt · Saidamin tomonidan tayyorlandi</span></div></footer>
+
+<div class="bar" id="bar"><button class="btn acc" id="barBtn">Savatcha</button></div>
+<div class="veil" id="veil"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+<aside class="drawer" id="drawer" aria-label="Savatcha">
+  <div class="dh"><h3>Savatcha</h3><button class="x" data-close aria-label="Yopish">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>Jami</span><span id="total">$0</span></div>
+    <button class="btn tg" id="checkout"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.5 1.4Z"/></svg>Buyurtma berish</button>
+    <div class="done" id="done">Buyurtma matni nusxalandi ✓ Admin chatiga joylashtirib yuboring. Agar nusxalanmagan bo‘lsa, quyidagi matnni ko‘chiring:<textarea id="orderText" readonly></textarea><a class="btn tg" style="margin-top:8px;width:100%" data-admin href="#">Admin chatini ochish</a></div>
+    <p class="hint">Yetkazib berish narxi va o‘lcham mavjudligini admin aytadi.</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
