@@ -4,6 +4,10 @@ name: Kanal kuzatuvchisi
 # "Telegramdan yangilash" ni darhol ishga tushiradi. ~5.5 soatdan keyin o'zini qayta boshlaydi.
 on:
   workflow_dispatch:
+    inputs:
+      sinov:
+        description: "Sinov: saytni darhol bir marta yangilash (1 = ha)"
+        default: "0"
   schedule:
     - cron: "7,37 * * * *"   # zaxira: kuzatuvchi to'xtab qolsa qayta yoqadi
 
@@ -36,6 +40,7 @@ jobs:
           }
           last=$(known || echo 0)
           echo "Saytdagi oxirgi post: $last"
+          if [ "${{ github.event.inputs.sinov }}" = "1" ]; then last=$((last-1)); echo "Sinov rejimi"; fi
           end=$(( $(date +%s) + 330*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             cur=$(latest || true)
