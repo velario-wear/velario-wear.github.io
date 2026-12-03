@@ -1,0 +1,48 @@
+name: Kanal kuzatuvchisi
+
+# Telegram kanalni har 2 daqiqada tekshiradi. Yangi post chiqsa
+# "Telegramdan yangilash" ni darhol ishga tushiradi. ~5.5 soatdan keyin o'zini qayta boshlaydi.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"   # zaxira: kuzatuvchi to'xtab qolsa qayta yoqadi
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: watcher
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Kanalni kuzatish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          known() {
+            gh api "repos/$REPO/contents/data/products.json?ref=main" -H "Accept: application/vnd.github.raw" \
+              | python3 -c "import json,sys; print(max(x['id'] for x in json.load(sys.stdin)['items']))"
+          }
+          latest() {
+            curl -s --max-time 30 -A "Mozilla/5.0" https://t.me/s/velario_wear \
+              | grep -o 'data-post="velario_wear/[0-9]*"' | grep -o '[0-9]*' | sort -n | tail -1
+          }
+          last=$(known || echo 0)
+          echo "Saytdagi oxirgi post: $last"
+          end=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            cur=$(latest || true)
+            if [ -n "$cur" ] && [ "$cur" -gt "$last" ]; then
+              echo "$(date -u +%H:%M) yangi post: $cur — sayt yangilanmoqda"
+              gh workflow run update.yml --ref main || true
+              last=$cur
+            fi
+            sleep 120
+          done
+          gh workflow run watch.yml --ref main
