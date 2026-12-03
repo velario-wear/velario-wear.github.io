@@ -193,7 +193,7 @@ def main():
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f).get("items", [])
-    full = os.environ.get("FULL") == "1" or not old or datetime.now(timezone.utc).hour == 3
+    full = os.environ.get("FULL") == "1" or not old
     known = {x["id"]: x for x in old}
     raw = crawl(None if full else max(known))
     fresh = {}
