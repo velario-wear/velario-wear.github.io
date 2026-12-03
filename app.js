@@ -6,7 +6,7 @@ const PAGE = 24;                              // bir martada ko'rsatiladigan mah
 // =======================
 const ADMIN = 'https://t.me/' + ADMIN_USER;
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let P = [], kind = 'all', brand = 'Barchasi', q = '', sort = 'new', shown = PAGE, cart = [];
 try { cart = JSON.parse(localStorage.getItem('vw_cart2') || '[]') } catch (e) {}
 const save = () => { try { localStorage.setItem('vw_cart2', JSON.stringify(cart)) } catch (e) {} };
@@ -50,7 +50,7 @@ function list(){
   if (q) { const s = q.toLowerCase().replace(/^#/, ''); L = L.filter(x => (x.b + ' ' + x.n + ' ' + x.id).toLowerCase().includes(s)) }
   const pv = x => x.p == null ? Infinity : x.p;
   if (sort === 'asc') L = [...L].sort((a,b) => pv(a) - pv(b));
-  if (sort === 'desc') L = [...L].sort((a,b) => (b.p ?? -1) - (a.p ?? -1));
+  if (sort === 'desc') L = [...L].sort((a,b) => (b.p == null ? -1 : b.p) - (a.p == null ? -1 : a.p));
   return L;
 }
 const KINDS = [['all','Hammasi'],['shoe','Oyoq kiyim'],['cloth','Kiyim'],['acc','Aksessuar']];
